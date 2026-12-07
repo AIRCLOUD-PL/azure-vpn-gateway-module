@@ -4,7 +4,7 @@
 
 # azure-vpn-gateway-module
 
-**Azure VPN Gateway Terraform module — parameterised, azurerm 4.x, CI-validated.**
+**Azure VPN Gateway Terraform module — parameterised, azurerm 5.x, CI-validated.**
 
 [![CI](https://github.com/AIRCLOUD-PL/azure-vpn-gateway-module/actions/workflows/ci.yml/badge.svg)](https://github.com/AIRCLOUD-PL/azure-vpn-gateway-module/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
@@ -40,7 +40,7 @@ Pin the module to a release tag:
 
 ```hcl
 module "vpn_gateway" {
-  source = "git::https://github.com/AIRCLOUD-PL/azure-vpn-gateway-module.git?ref=v1.0.0"
+  source = "git::https://github.com/AIRCLOUD-PL/azure-vpn-gateway-module.git?ref=v2.0.0"
 
   # required inputs
   environment         = "..."
@@ -56,7 +56,7 @@ All inputs and outputs are listed in the generated reference below ([Inputs](#in
 
 ```hcl
 module "vpn_gateway" {
-  source = "git::https://github.com/AIRCLOUD-PL/azure-vpn-gateway-module.git?ref=v1.0.0"
+  source = "git::https://github.com/AIRCLOUD-PL/azure-vpn-gateway-module.git?ref=v2.0.0"
 
   resource_group_name = "rg-vpn-gateway"
   location           = "East US"
@@ -93,7 +93,7 @@ module "vpn_gateway" {
 
 ```hcl
 module "vpn_gateway_enterprise" {
-  source = "git::https://github.com/AIRCLOUD-PL/azure-vpn-gateway-module.git?ref=v1.0.0"
+  source = "git::https://github.com/AIRCLOUD-PL/azure-vpn-gateway-module.git?ref=v2.0.0"
 
   resource_group_name = "rg-vpn-gateway"
   location           = "East US"
@@ -293,15 +293,15 @@ This module is licensed under the MIT License.
 ## Requirements
 
 | Name | Version |
-|------|---------|
+| ---- | ------- |
 | <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.5.0 |
-| <a name="requirement_azurerm"></a> [azurerm](#requirement\_azurerm) | ~> 4.0 |
+| <a name="requirement_azurerm"></a> [azurerm](#requirement\_azurerm) | ~> 5.0 |
 
 ## Providers
 
 | Name | Version |
-|------|---------|
-| <a name="provider_azurerm"></a> [azurerm](#provider\_azurerm) | 4.81.0 |
+| ---- | ------- |
+| <a name="provider_azurerm"></a> [azurerm](#provider\_azurerm) | ~> 5.0 |
 
 ## Modules
 
@@ -310,7 +310,7 @@ No modules.
 ## Resources
 
 | Name | Type |
-|------|------|
+| ---- | ---- |
 | [azurerm_local_network_gateway.local_gateways](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/local_network_gateway) | resource |
 | [azurerm_monitor_diagnostic_setting.vpn_gateway_diagnostics](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/monitor_diagnostic_setting) | resource |
 | [azurerm_network_security_group.gateway_subnet](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/network_security_group) | resource |
@@ -329,7 +329,7 @@ No modules.
 ## Inputs
 
 | Name | Description | Type | Default | Required |
-|------|-------------|------|---------|:--------:|
+| ---- | ----------- | ---- | ------- | :------: |
 | <a name="input_active_active"></a> [active\_active](#input\_active\_active) | Enable active-active configuration | `bool` | `false` | no |
 | <a name="input_bgp_asn"></a> [bgp\_asn](#input\_bgp\_asn) | BGP ASN for the VPN Gateway | `number` | `65515` | no |
 | <a name="input_bgp_peering_addresses"></a> [bgp\_peering\_addresses](#input\_bgp\_peering\_addresses) | BGP peering addresses configuration | <pre>list(object({<br/>    ip_configuration_name = string<br/>    apipa_addresses       = optional(list(string))<br/>  }))</pre> | `[]` | no |
@@ -357,7 +357,7 @@ No modules.
 ## Outputs
 
 | Name | Description |
-|------|-------------|
+| ---- | ----------- |
 | <a name="output_gateway_nsg_id"></a> [gateway\_nsg\_id](#output\_gateway\_nsg\_id) | ID of the gateway subnet NSG |
 | <a name="output_local_network_gateway_ids"></a> [local\_network\_gateway\_ids](#output\_local\_network\_gateway\_ids) | IDs of the local network gateways |
 | <a name="output_public_ip_addresses"></a> [public\_ip\_addresses](#output\_public\_ip\_addresses) | Public IP addresses |

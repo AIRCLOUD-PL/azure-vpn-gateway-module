@@ -13,7 +13,7 @@ terraform {
   required_providers {
     azurerm = {
       source  = "hashicorp/azurerm"
-      version = ">= 3.80.0"
+      version = "~> 5.0"
     }
   }
 }
@@ -289,11 +289,6 @@ output "local_network_gateway_ids" {
 output "vpn_connection_ids" {
   description = "VPN connection resource IDs"
   value       = module.vpn_gateway.vpn_connection_ids
-}
-
-output "bgp_peering_addresses" {
-  description = "BGP peering addresses"
-  value       = module.vpn_gateway.bgp_peering_addresses
 }
 
 output "gateway_nsg_id" {

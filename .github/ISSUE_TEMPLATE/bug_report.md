@@ -22,7 +22,7 @@ A clear and concise description of what actually happened.
 
 ## Environment
 - Terraform Version: [e.g. 1.5.7]
-- Provider Version: [e.g. azurerm 4.0.1]
+- Provider Version: [e.g. azurerm 5.0.0]
 - OS: [e.g. Ubuntu 20.04]
 
 ## Additional Context

@@ -129,7 +129,7 @@ resource "azurerm_virtual_network_gateway_connection" "connections" {
   dpd_timeout_seconds = each.value.dpd_timeout_seconds
 
   # Enable BGP
-  enable_bgp = each.value.enable_bgp
+  bgp_enabled = each.value.enable_bgp
 
   # Use policy-based traffic selectors
   use_policy_based_traffic_selectors = each.value.use_policy_based_traffic_selectors
@@ -216,11 +216,10 @@ resource "azurerm_monitor_diagnostic_setting" "vpn_gateway_diagnostics" {
     }
   }
 
-  dynamic "metric" {
-    for_each = each.value.metrics
+  dynamic "enabled_metric" {
+    for_each = [for m in each.value.metrics : m if m.enabled]
     content {
-      category = metric.value.category
-      enabled  = metric.value.enabled
+      category = enabled_metric.value.category
     }
   }
 }
